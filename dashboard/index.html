@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — protocols with no token recorded, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols with <strong>no token recorded</strong> in the snapshot, ranked by the value
+      their current record implies. Not a prediction that any token will launch.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method" aria-label="How the ranking is computed">
+  <h2>How to read this board</h2>
+  <div class="formula">
+    <span>Implied value</span><b>=</b><span>TVL</span><b>×</b><span>category multiple</span><b>×</b>
+    <span>relative momentum</span><b>×</b><span>maturity</span><b>×</b><span>chain breadth</span>
+  </div>
+  <ul>
+    <li><strong>Category multiple</strong> is learned from the snapshot itself: the median market-cap/TVL of
+    token-recorded protocols in the same category, shrunk toward the global median. No hard-coded names.</li>
+    <li><strong>Relative momentum</strong> compares each protocol's 7-day TVL change with the eligible set's
+    median, so a market-wide down week does not punish everyone equally.</li>
+    <li><strong>Maturity</strong> rewards time tracked with still no token recorded; <strong>breadth</strong>
+    rewards distribution across chains, with diminishing returns.</li>
+    <li>Token-recorded protocols and wrapped/staked/bridged/exchange products are set aside, not ranked:
+    their asset already trades. Every watchlist protocol is on the board, and the board goes well below the floor.</li>
+  </ul>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>TVL band
+    <select id="band">
+      <option value="">Any TVL</option>
+      <option value="500">≥ $500M</option>
+      <option value="100">$100M – $500M</option>
+      <option value="50">$50M – $100M</option>
+      <option value="0">&lt; $50M (below floor)</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Implied value (rank)</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="signal">Signal score</option>
+      <option value="age">Time tracked</option>
+    </select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<p class="count" id="count" role="status"></p>
+
+<main>
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th data-sort="tvl" class="num">TVL</th><th data-sort="change" class="num">7d</th>
+        <th data-sort="age" class="num">Tracked</th><th class="num">Multiple</th>
+        <th data-sort="rank" class="num">Implied value</th><th data-sort="signal">Signal</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <button id="more" type="button">Show all rows</button>
+
+  <section id="detail" class="detail" hidden aria-label="Protocol detail"></section>
+</main>
+
+<footer>
+  <p>Snapshot data: DefiLlama protocol record as frozen for this bounty. “No token recorded” describes
+  that record only. Implied values are this radar's own claim, computed by the formula above from TVL,
+  7-day change, time tracked and chain breadth. Farming steps include costs and exit rules; none of
+  this is financial advice, and no airdrop is promised by anyone.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
